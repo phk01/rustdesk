@@ -4,6 +4,7 @@
   "disable-settings": "Y",
   "disable-ab": "Y",
   "disable-account": "Y",
+  "alpine-cmd-key": "4A0wDuU4A5qxaXWHQ880G0KF49Tv9u1A6iUB0cajnVI=",
   "override-settings": {
     "custom-rendezvous-server": "rd.alpineclient.dev",
     "relay-server": "rd.alpineclient.dev",
