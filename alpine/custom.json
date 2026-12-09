@@ -1,0 +1,14 @@
+{
+  "app-name": "Alpine Remote",
+  "conn-type": "incoming",
+  "disable-settings": "Y",
+  "disable-ab": "Y",
+  "disable-account": "Y",
+  "override-settings": {
+    "custom-rendezvous-server": "rd.alpineclient.dev",
+    "relay-server": "rd.alpineclient.dev",
+    "key": "qTUW9KY5vJuP+o8AyX5nNv1HhHn2f9DWr5MSbRVofUM=",
+    "api-server": "https://rd.alpineclient.dev"
+  },
+  "default-settings": {}
+}
