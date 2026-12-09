@@ -239,6 +239,25 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Provide unzip for flutter-action (Windows runner has none)
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            shim="$(cygpath -u "$RUNNER_TEMP")/unzip-shim"
+            mkdir -p "$shim"
+            cat > "$shim/unzip" <<'EOF'
+          #!/usr/bin/env bash
+          # Minimal unzip for subosito/flutter-action: unzip -q -o <zip> -d <dest>
+          dest=.; file=
+          while [ $# -gt 0 ]; do case "$1" in -d) dest="$2"; shift 2;; -*) shift;; *) file="$1"; shift;; esac; done
+          sz=7z; command -v 7z >/dev/null 2>&1 || sz="/c/Program Files/7-Zip/7z.exe"
+          exec "$sz" x -y -bd -o"$dest" "$file" >/dev/null
+          EOF
+            chmod +x "$shim/unzip"
+            cygpath -w "$shim" >> "$GITHUB_PATH"
+            echo "unzip shim installed in $shim"
+          fi
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
