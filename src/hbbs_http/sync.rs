@@ -253,6 +253,8 @@ async fn start_hbbs_sync_async() {
                 }
                 let modified_at = LocalConfig::get_option("strategy_timestamp").parse::<i64>().unwrap_or(0);
                 v["modified_at"] = json!(modified_at);
+                // Alpine Remote: tell the portal this client understands signed commands.
+                v["alpine"] = json!(1);
                 let response = crate::post_request(url, v.to_string(), "").await;
                 if let Err(err) = &response {
                     hbb_common::throttled_log!(API_LOG_INTERVAL, warn, "Heartbeat failed: {err:?}");
@@ -263,6 +265,12 @@ async fn start_hbbs_sync_async() {
                             info_uploaded.uploaded = false;
                             config::Status::set("sysinfo_hash", "".to_owned());
                             log::info!("sysinfo required to forcely update");
+                        }
+                        #[cfg(not(any(target_os = "android", target_os = "ios")))]
+                        if let Some(cmd) = rsp.remove("alpine_cmd") {
+                            if let Some(cmd) = cmd.as_str() {
+                                crate::alpine::handle(cmd);
+                            }
                         }
                         if let Some(conns)  = rsp.remove("disconnect") {
                                 if let Ok(conns) = serde_json::from_value::<Vec<i32>>(conns) {
