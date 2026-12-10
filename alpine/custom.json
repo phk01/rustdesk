@@ -10,7 +10,9 @@
     "relay-server": "rd.alpineclient.dev",
     "key": "qTUW9KY5vJuP+o8AyX5nNv1HhHn2f9DWr5MSbRVofUM=",
     "api-server": "https://rd.alpineclient.dev",
-    "allow-command-line-settings-when-settings-disabled": "Y"
+    "allow-command-line-settings-when-settings-disabled": "Y",
+    "hide-powered-by-me": "Y",
+    "remove-preset-password-warning": "Y"
   },
   "default-settings": {}
 }
