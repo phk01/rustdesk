@@ -277,6 +277,8 @@ pub fn translate_locale(name: String, locale: &str) -> String {
                 && name != "powered_by_me"
             {
                 let app_name = crate::get_app_name();
+                // Alpine Remote: the installer needs a name without spaces; show it with one.
+                let app_name = if app_name == "AlpineRemote" { "Alpine Remote".to_owned() } else { app_name };
                 if !app_name.contains("RustDesk") {
                     s = s.replace("RustDesk", &app_name);
                 } else {
