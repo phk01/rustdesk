@@ -371,7 +371,9 @@ Widget buildConnectionCard(Client client) {
         client.type_() == ClientType.file ||
                 client.type_() == ClientType.portForward ||
                 client.type_() == ClientType.terminal ||
-                client.disconnected
+                client.disconnected ||
+                // Alpine Remote: the user only accepts or declines; they don't change what IT can do.
+                isCustomClient
             ? Offstage()
             : _PrivilegeBoard(client: client),
         Expanded(
@@ -884,7 +886,8 @@ class _CmControlPanel extends StatelessWidget {
     final model = Provider.of<ServerModel>(context);
     final showElevation = canElevate &&
         model.showElevation &&
-        client.type_() == ClientType.remote;
+        client.type_() == ClientType.remote &&
+        !isCustomClient;
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -1074,6 +1077,7 @@ class _CmControlPanel extends StatelessWidget {
     final showElevation = canElevate &&
         model.showElevation &&
         client.type_() == ClientType.remote &&
+        !isCustomClient &&
         bind.mainGetBuildinOption(
                 key: kOptionHideElevateButtonInAcceptWindow) !=
             'Y';
