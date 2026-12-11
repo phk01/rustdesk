@@ -325,6 +325,8 @@ showCmWindow({bool isStartup = false}) async {
       await windowManager.minimize(); //needed
       await windowManager.setSizeAlignment(
           kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+      // Alpine Remote: a request always appears above other windows.
+      if (isCustomClient) await windowManager.setAlwaysOnTop(true);
       windowOnTop(null);
     }
   }
