@@ -1023,7 +1023,14 @@ async fn handle(data: Data, stream: &mut Connection) {
                 } else if name == "hide_cm" {
                     value = if crate::hbbs_http::sync::is_pro() || crate::common::is_custom_client()
                     {
-                        Some(hbb_common::password_security::hide_cm().to_string())
+                        // Alpine Remote: hide the window for permanent-password (portal) sessions even when
+                        // the device also accepts by click; the window still appears for a session that
+                        // waits for the user to accept (see flutter/lib/models/server_model.dart).
+                        Some(
+                            (Config::get_option("allow-hide-cm") == "Y"
+                                && Config::get_option("verification-method") == "use-permanent-password")
+                                .to_string(),
+                        )
                     } else {
                         None
                     };
