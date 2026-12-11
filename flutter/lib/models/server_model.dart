@@ -172,7 +172,9 @@ class ServerModel with ChangeNotifier {
             }
           } else {
             _zeroClientLengthCounter = 0;
-            if (!hideCm) showCmWindow();
+            if (!hideCm || _clients.any((c) => !c.authorized && !c.disconnected)) {
+              showCmWindow();
+            }
           }
         }
       }
@@ -566,7 +568,8 @@ class ServerModel with ChangeNotifier {
         _clients.removeAt(index_disconnected);
         tabController.remove(index_disconnected);
       }
-      if (desktopType == DesktopType.cm && !hideCm) {
+      // Alpine Remote: a hidden window still appears when the user has to accept the session.
+      if (desktopType == DesktopType.cm && (!hideCm || !client.authorized)) {
         showCmWindow();
       }
       scrollToBottom();
@@ -586,7 +589,7 @@ class ServerModel with ChangeNotifier {
         onTap: () {},
         page: desktop.buildConnectionCard(client)));
     Future.delayed(Duration.zero, () async {
-      if (!hideCm) windowOnTop(null);
+      if (!hideCm || !client.authorized) windowOnTop(null);
     });
     // Only do the hidden task when on Desktop.
     if (client.authorized && isDesktop) {
