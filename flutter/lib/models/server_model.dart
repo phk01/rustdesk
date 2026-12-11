@@ -534,9 +534,14 @@ class ServerModel with ChangeNotifier {
     }
   }
 
-  void addConnection(Map<String, dynamic> evt) {
+  void addConnection(Map<String, dynamic> evt) async {
     try {
       final client = Client.fromJson(jsonDecode(evt["client"]));
+      // Alpine Remote: re-read whether the window may stay hidden, as the portal can change it
+      // after this window started (e.g. the first session right after enrolling).
+      if (desktopType == DesktopType.cm && isCustomClient) {
+        hideCm = await bind.cmGetConfig(name: "hide_cm") == 'true';
+      }
       if (client.authorized) {
         parent.target?.dialogManager.dismissByTag(getLoginDialogTag(client.id));
         final index = _clients.indexWhere((c) => c.id == client.id);
