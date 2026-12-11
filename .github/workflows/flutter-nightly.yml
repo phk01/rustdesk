@@ -1,9 +1,8 @@
 name: Flutter Nightly Build
 
+# Alpine Remote: no nightly schedule (the Windows client is built by alpine-windows.yml);
+# run this by hand when every platform is needed.
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
   workflow_dispatch:
 
 jobs:
